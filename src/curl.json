@@ -1,0 +1,253 @@
+  wget --method=POST \
+  --header="Content-Type: application/json" \
+  --header="WM_CONSUMER.ID: 5b76aa14-4177-4a6e-9dad-cd200679d2ac" \
+  --header="WM_SVC.NAME: COLUMBUS-READ" \
+  --header="WM_SVC.ENV: us-nsf-stg:1.0.0" \
+  --header="wm_sec.key_version: 1" \
+  --header="wm_sec.auth_signature: arBHiYBWVqCiji+FDmqvJcKr5JJvrtPHKaIk+oi72xvAmMg7bO7JqvpiCXnSmAsp5l8EjCKSZNSno7mrfsF8dlyyYXetlIl5iMt3L3F2XnDzNaNbSI9n6WY5sj7N3pP0miA5v9glymOKEdRuVvL6pNdiZ/qLbeSHIxlOU0sxTEhfItJtUpMkAoRxla1FPDBQijvqMM8/XC92Hr0CQjt3+CE/H3Mqn45qko+nTKNvSb/fltMBHtLkmVHtjOnwrOCBy4RflfmAQcBzwLzcLxbGSA4FwRZG7uAiNvbeVbulfhm7vopH2jowWRSX95LsfddC8/9tuGtcHhQvDuPg3z2llg==" \
+  --header="wm_consumer.intimestamp: 1757482692604" \
+  --header="WM_BU_ID: 0" \
+  --header="WM_MART_ID: 0" \
+  --header="Accept: */*" \
+  --body-data='{
+    "query": "{\n  getPartnerByPartnerId(id: [\n           \"100009\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n",
+    "variables": {}
+  }' \
+  http: //columbus-read-us-nsf-stg100.wmt/graphql -O -
+
+
+
+
+
+
+  working cur-----
+  wget -S -O- --header="Content-Type: application/json" --header="WM_SVC.NAME: COLUMBUS-READ" --header="WM_SVC.ENV: us-nsf-stg:1.0.0" --header="WM_CONSUMER.ID: 5b76aa14-4177-4a6e-9dad-cd200679d2ac"  --header="wm_sec.key_version: 1" --header="wm_sec.auth_signature: fZQGka0ACr91efe0afG06387yMumOtCpDrbIUJrn1c4MYR9L4TImrxGMliSPjuJ16PzjvaZL7pH+KSHD4oLAzninyJlLkeiI9jwdrzFcPH+FERFUx5K3SAt8HQsBgMqxhhifvZVjeunLvF6rIXd5uJZEPWiwLdiThZ54BUr9cABVpIi4Jt2mBNFiF2tJgbMH0QgEZZlEfw6hjMqUoali4z+2remCAXVYnrLfyJxM0dnqXh1Ua/kFSkSO1uoIbGOQUtkmQmb8/ny4UQ4mUJkrC/cWNvS5MinOO0/U9aDaB9l6ET7q/9rrrttxCJ/e2r5/SL0iXe6TQCswli7aQckzyA==" --header="wm_consumer.intimestamp: 1757486074595" --header="WM_BU_ID: 0" --header="WM_MART_ID: 0" --header="Accept: */*" --post-data='{
+    "query": "query { getPartnerByPartnerId(id: [\"1009\"]) { status payload { partnerPk } } }"
+  }' http: //columbus-read-us-nsf-stg100.wmt/graphql
+
+
+
+
+working curl audit app--for getpartnerById in US
+  wget -S -O- --header="Content-Type: application/json" --header="WM_SVC.NAME: COLUMBUS-READ" --header="WM_SVC.ENV: us-nsf-stg:1.0.0" --header="WM_CONSUMER.ID: 5b76aa14-4177-4a6e-9dad-cd200679d2ac"  --header="wm_sec.key_version: 1" --header="wm_sec.auth_signature: jKqKzl2KK+Im1CHLQqInShdKdSt0muBkgQWVMEIq/kpFE4jKPf3C4nPWlBzPlZtnl8YCLE64grBMkLR2cv4jnzyapvAaGjaMzSeBfiLJtXfwvciwvbNzB+CfjvgKbOUNRNQttKjXRZBiMHp50mOtr8IWD3YQSAyyQeHJOE/h/PqJ97iG2T9s9WqWSvfPv+e0WL1d1Kf+ffSjq6dqT9vfrrJApCWO89gYvER7IfSi+UK2lgYX9sZ6C+/6GhTL0+yGtMIKBeiOQJ0JAcA1qUVqU+9zfsCAyfkv4YaI3vwCNxnfcqZzYWpjgGLItarHrvbHikfOyIUOl1E0GOuGlgegJw==" --header="wm_consumer.intimestamp: 1757487451013" --header="WM_BU_ID: 0" --header="WM_MART_ID: 0" --header="Accept: */*" --post-data='{
+    "query": "query ($id: [ID]!, $addressTypes: [String]) { getPartnerById(id: $id) { status payload { id partnerPk sellerType name sellerId partnerId imageUrl localizedAttribute { displayName businessName } partnerLifeCycle { accountStatus } partnerAttribute { mwmSeller } badge { hasBadge } onboardingAttribute { onboardingStatus isTaxSetup } addresses(addressTypes: $addressTypes) { addressType address1 city country postalCode state } } } }",
+    "variables": {
+      "id": [
+        "a9936b71-b553-4a22-87f7-7e72bd6ff77b",
+        "3a89af84-6608-4fa0-8635-71ce3e11cb34"
+      ],
+      "addressTypes": [
+        "Primary"
+      ]
+    }
+  }' http://columbus-read-us-nsf-stg100.wmt/graphql
+
+  working curl audit app--for getpartnerById in INTl
+
+  wget -S -O- --header="Content-Type: application/json" --header="WM_SVC.NAME: COLUMBUS-READ" --header="WM_SVC.ENV: intl-stg:1.0.0" --header="WM_CONSUMER.ID: 6eb58331-3c76-42d1-ace4-4921b5360206"  --header="wm_sec.key_version: 1" --header="wm_sec.auth_signature: FP0vEkBqx5RI/S4o+RygOkKZ7pyAFATYlmAdpuq90H9MauieoTm8k3OVAwBPEE6RiE9ht26jM5WNnE+n5K64IrtIQCcUFa/8eHfIF4N0UQdCFgqsIjt64zrzy+GrQxV9p8Ap1dsHHBWRlkpYsEK5ZdordjOqRqspzEEusv5BeHix0otY7fmQRE+Sl+eCymfDoTwWjqauvbndH1mimH1d2+XqBXoOxyZ18u1nkxe/eypiwKwXHvNyMhmAfnm46xB9ZuGuStzKmvzG0eZoMQa7AUvKzDe2Mur4H3g56tdhl77yTBVVcEakdtlXf7MtXSVBj6lDn/OLvQmik1Wj2A+Lyw==" --header="wm_consumer.intimestamp: 1757487625612" --header="WM_BU_ID: 0" --header="WM_MART_ID: 0" --header="Accept: */*" --post-data='{
+    "query": "query ($id: [ID]!, $addressTypes: [String]) { getPartnerById(id: $id) { status payload { id partnerPk sellerType name sellerId partnerId imageUrl localizedAttribute { displayName businessName } partnerLifeCycle { accountStatus } partnerAttribute { mwmSeller } badge { hasBadge } onboardingAttribute { onboardingStatus isTaxSetup } addresses(addressTypes: $addressTypes) { addressType address1 city country postalCode state } } } }",
+    "variables": {
+      "id": [
+        "a9936b71-b553-4a22-87f7-7e72bd6ff77b",
+        "3a89af84-6608-4fa0-8635-71ce3e11cb34"
+      ],
+      "addressTypes": [
+        "Primary"
+      ]
+    }
+  }' http://columbus-read-intl-stg100.wmt/graphql 
+
+
+
+
+  wget -S -O- \
+--header "WM_CONSUMER.ID: 5b76aa14-4177-4a6e-9dad-cd200679d2ac" \
+--header "WM_SVC.NAME: COLUMBUS-READ" \
+--header "WM_SVC.ENV: us-nsf-stg:1.0.0" \
+--header "wm_sec.auth_signature: V4FR1YqA2YXaVS5Oo391yHtd3Aj5Hd75gdO/hpsZPqWvRmd7SkaI2WwK+fPslMtTUL0CFwWA48rJNTNdTQQGccxP6kBUEb6O0/+n+V8wJr2pBL08a9//dZDr5hNOASSxhiQMcBC5wOW4tBQww+/hfEpIN30i+ZCZ7yOY3SDq+0NXso493qTbUtKXkTTXpnKsE506ZNs0QMES44HsLBc0UbHZJ/w85SBfptFuAbkeEHOWDc19d62hcQofOMqfcrlBrOClhywW6/YxJTILnqNuzXYBjocjfhaiKqNTO7wOCwWeaCtAVWgT+OVhiZAHWcDjmGghx8Vpu6Vz3rXhUyOufQ==" \
+--header "wm_sec.key_version: 1" \
+--header "wm_consumer.intimestamp: 1757483406260" \
+--header "WM_QOS.CORRELATION_ID: test_corr_id" \
+--header "Content-Type: application/json" \
+--header "WM_BU_ID: 0" \
+--header "WM_MART_ID: 0" \
+--header "WM_PARTNER.ROLE: SELLER" \
+--header "WM_LOCALE_ID: en_US" \
+--header "WM_SVC.VERSION: 1.0.0" \
+--header="Accept: */*" \
+--post-data= '{
+    "query": "query ($id: [ID]!, $addressTypes: [String]) {\n  getPartnerById(id: $id) {\n    status\n    payload {\n      id\n      partnerPk\n      sellerType\n      name\n      sellerId\n      partnerId\n      imageUrl\n      localizedAttribute {\n        displayName\n        businessName\n      }\n      partnerLifeCycle {\n        accountStatus\n      }\n      partnerAttribute {\n        mwmSeller\n      }\n      badge {\n        hasBadge\n      }\n      onboardingAttribute {\n          onboardingStatus\n          isTaxSetup\n      }\n      addresses(addressTypes: $addressTypes) {\n          addressType\n          address1\n          city\n          country\n          postalCode\n          state\n      }\n     }\n  }\n}",
+    "variables": {
+      "id": [
+        "a9936b71-b553-4a22-87f7-7e72bd6ff77b",
+        "3a89af84-6608-4fa0-8635-71ce3e11cb34"
+      ],
+      "addressTypes": [
+        "Primary"
+      ]
+    }
+  }' \
+http: //columbus-read-us-nsf-stg100.wmt/graphql
+
+
+
+
+
+
+
+
+
+
+
+  wget --method=POST \
+  --header="Content-Type: application/json" \
+  --header="WM_CONSUMER.ID: 6eb58331-3c76-42d1-ace4-4921b5360206" \
+  --header="WM_SVC.NAME: COLUMBUS-READ" \
+  --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  --header="wm_sec.key_version: 1" \
+  --header="wm_sec.auth_signature: UztyZB6M+By3D6S0kvEjXXla9WsiqrTbrA427TF1QAS2jTqFiojFMIyNkl3CUx0IzwNZUUguGh5jCLI772VtxSpoA7Nmg3hOg284OzmglexP9PWPVOafU1a6Pn5vWphGiTrx2b8ZgACePk3xLqsq+rk1CqqCARnRsHMW0YmYMTIFaueohIYjoJvhoD/Xkvy8szOf++X5pGYBB/GUjB2ScwALvYRQaIYYMzhRBLtlQVax49Qo4cTNVzBC0G34YUQFWjf/SJSOoOBfuru+C2XpVUEL3BjM43lJAemPlTvVGNRRV6BWXXEsdlL8qX5by7ipkgub6raYsWhZv0ypOa2rGw==" \
+  --header="wm_consumer.intimestamp: 1757308764304" \
+  --header="WM_BU_ID: 1" \
+  --header="WM_MART_ID: 1" \
+  --header="Accept: */*" \
+  --body-data='{
+    "query": "{\n  getPartnerByPartnerId(id: [\n           \"100009\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n",
+    "variables": {}
+  }' \
+  http: //columbus-read-intl-stg100.wmt/graphql -O -
+
+
+
+
+
+  wget --method=POST \
+  --header="Content-Type: application/json" \
+  --header="WM_CONSUMER.ID: 1dc5756a-569b-40ca-9952-ef30f39e475f" \
+  --header="WM_SVC.NAME: COLUMBUS-READ" \
+  --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  --header="wm_sec.key_version: 1" \
+  --header="wm_sec.auth_signature: I60bWhwfbYXv018jFmUzzD8VPoELKFG5WOWh/VXFleWEOW58sl1QmqLoLfxF3bW8MyK2qDpz72TZeHFIwgU8oXjuvL3GtdfQKoJlWSCk4EomGjzw7eCV0htPMFWJqtUpK+8sS87McJoQHF44GV0fGMrC9srjdNhPIh312WrnGPwm83xEkjmqz4MhUU9cCOaCGMwC1BQ4O2Jds40hytpNjOeIJtt4Dk78jZQPPFiItTXzzxTNfZGRW0LKrDvqJxgOA1jGBIz+WLxBuhGYUunfaBr5+PlkC8P1l/Xk0mnjL2Y9NoL+tpX8t1O0ZmVxWjWR+QiOHpFi6X0sIeVHTjKCcg==" \
+  --header="wm_consumer.intimestamp: 1757420762229" \
+  --header="WM_BU_ID: 7" \
+  --header="WM_MART_ID: 7" \
+  --header="Accept: */*" \
+  --body-data='{
+    "query": "{\n  getPartnerByPartnerId(id: [\n           \"10011338179\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n",
+    "variables": {}
+  }' \
+  http: //columbus-read-intl-stg100.wmt/graphql -O -
+
+
+
+  wget -S -O- \
+  --header="Content-Type: application/json" \
+  --header="WM_CONSUMER.ID: 1dc5756a-569b-40ca-9952-ef30f39e475f" \
+  --header="WM_SVC.NAME: COLUMBUS-READ" \
+  --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  --header="wm_sec.key_version: 1" \
+  --header="wm_sec.auth_signature: CJasZ6/9Tyc+Uk+l3+rGeQ8H9ilRAQY8z/vNKS6L9rJ9juSAPrdiHeAy5C30S6yltbgOJ9O0u7tcQMMhHpReYKXDPhiWhZwoIfGqx2BbSbZxisA1OdQvSN628HoEALQOwveg4AR+cBslTVFYcp2lnJuTGKfzzxX1LR+L8BRx4QL7SU1KgrYicEWu7dapk6JYKLzG3m9wmDQ+eUDonbs+05k3WPLId+284bbTieKohx9T80EqxiXBY0zxVA7AA1TMKA1uFqmeGx+3KK4cOLGJgc1LQq5mw9jjp8TzpoLAbvxWnLNgDp9XAojpmJ6wB9fO48ENuMbqELjz657StC8vAQ==" \
+  --header="wm_consumer.intimestamp: 1757442094798" \
+  --header="WM_BU_ID: 7" \
+  --header="WM_MART_ID: 7" \
+  --header="Accept: */*" \
+  --post-data='{
+    "query": "query{\n getPartnerByPartnerId(id: [\n\"10011338179\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n",
+    "variables": {}
+  }' \
+  http: //columbus-read-intl-stg100.wmt/graphql
+
+
+
+
+  wget -S -O-  "http://columbus-read-intl-stg100.wmt/graphql" \
+  --header="Content-Type: application/json" \
+  --header="WM_CONSUMER.ID: 1dc5756a-569b-40ca-9952-ef30f39e475f" \
+  --header="WM_SVC.NAME: COLUMBUS-READ" \
+  --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  --header="wm_sec.key_version: 1" \
+  --header="wm_sec.auth_signature: klJlcAxp5lwL50XZF59Myrbg7XPOg1mvV839XGScnZ3xKAhhBap2aqKHKdVxRGGpCzG3cueIYWu2FZ5zxrrOqhOlGGb7vl+xunu0fRn5C2VVauM0NGqNmCkbK9rE2LyJVB9po997tiLlDQCYli5k7vnqpopfRJ6QdRYe1nfUeVF6ILaiYqdoIHHvnQ3o1uHtcEeFhgo8O+oIiyOmbjaAueVl42AxpQQX8zXtXTH9E8uuTmNn91TJADYoCsK5c5fnOOGlWoMWnjkbVK3yOUnHQ34Z7BtEecnkla6niywSOGB23oz9rCs9bqr5mEC0fcdBb/0pJF+NOj1KUJgrSwLsJg==" \
+  --header="wm_consumer.intimestamp: 1757444772864" \
+  --header="WM_BU_ID: 7" \
+  --header="WM_MART_ID: 7" \
+  --header="Accept: */*" \
+  --post-data='{
+    "query": "query { getPartnerByPartnerId(id: [\"10011338179\"]) { status payload { partnerPk } } }"
+  }' http: //columbus-read-intl-stg100.wmt/graphql
+
+------------------------getpartnerBypartnerId----------
+wget -S -O- \
+--header "wm_consumer.id: 5b76aa14-4177-4a6e-9dad-cd200679d2ac" \
+--header "WM_SVC.NAME: COLUMBUS-READ" \
+--header "WM_SVC.ENV: us-nsf-stg:1.0.0" \
+--header "WM_SEC.AUTH_SIGNATURE: V4FR1YqA2YXaVS5Oo391yHtd3Aj5Hd75gdO/hpsZPqWvRmd7SkaI2WwK+fPslMtTUL0CFwWA48rJNTNdTQQGccxP6kBUEb6O0/+n+V8wJr2pBL08a9//dZDr5hNOASSxhiQMcBC5wOW4tBQww+/hfEpIN30i+ZCZ7yOY3SDq+0NXso493qTbUtKXkTTXpnKsE506ZNs0QMES44HsLBc0UbHZJ/w85SBfptFuAbkeEHOWDc19d62hcQofOMqfcrlBrOClhywW6/YxJTILnqNuzXYBjocjfhaiKqNTO7wOCwWeaCtAVWgT+OVhiZAHWcDjmGghx8Vpu6Vz3rXhUyOufQ==" \
+--header "WM_SEC.KEY_VERSION: 1" \
+--header "WM_CONSUMER.INTIMESTAMP: 1757483406260" \
+--header "WM_QOS.CORRELATION_ID: test_corr_id" \
+--header "Content-Type: application/json" \
+--header "WM_BU_ID: 0" \
+--header "WM_MART_ID: 0" \
+--header "WM_PARTNER.ROLE: SELLER" \
+--header "WM_LOCALE_ID: en_US" \
+--header "WM_SVC.VERSION: 1.0.0" \
+--header="Accept: */*" \
+--post-data= '{
+    "query": "query ($id: [ID]!, $addressTypes: [String]) {\n  getPartnerById(id: $id) {\n    status\n    payload {\n      id\n      partnerPk\n      sellerType\n      name\n      sellerId\n      partnerId\n      imageUrl\n      localizedAttribute {\n        displayName\n        businessName\n      }\n      partnerLifeCycle {\n        accountStatus\n      }\n      partnerAttribute {\n        mwmSeller\n      }\n      badge {\n        hasBadge\n      }\n      onboardingAttribute {\n          onboardingStatus\n          isTaxSetup\n      }\n      addresses(addressTypes: $addressTypes) {\n          addressType\n          address1\n          city\n          country\n          postalCode\n          state\n      }\n     }\n  }\n}",
+    "variables": {
+      "id": [
+        "a9936b71-b553-4a22-87f7-7e72bd6ff77b",
+        "3a89af84-6608-4fa0-8635-71ce3e11cb34"
+      ],
+      "addressTypes": [
+        "Primary"
+      ]
+    }
+  }' \
+http: //columbus-read-us-nsf-stg100.wmt/graphql
+  // wget --method=POST \
+  // --header="Content-Type: application/json" \
+  // --header="WM_CONSUMER.ID: e5440e94-0432-44e0-af79-71247604d836" \
+  // --header="WM_SVC.NAME: COLUMBUS-READ" \
+  // --header="WM_SVC.ENV: us-nsf-stg:1.0.0" \
+  // --header="wm_sec.key_version: 1" \
+  // --header="wm_sec.auth_signature: SBwGw5+nLui9PCGVDA4YDMrZaMw6GDhsaiXX8aE3PoXmHRstNTOjzLxIVtKwJ9E0dZS/nKZ81QwxYnjfz3zmAKJprCO2sZ/VKk87HX04MZTA25Ndml1oq7nOLUE8MqMJZk55hFrgdljAeY8mxlFR7ZnHD8jDzSSrZQhDhjHkqJY/bbaDOIPUdPmRdwf5/4UfXjKxOJCDfekyuUkmqe/vsGx4EeARxz7rrkAEmWr1C6r3MQZMBid7m8sX0E+Gbn1kbxTUZj0Of1/Y8kt8ybBEQLx5XJOAgLVpqBwYjN83dyA7L7wc+rkUSdu6x1iNLVo6wo6KX89bDKjFQYcxAhJZlQ==" \
+  // --header="wm_consumer.intimestamp: 1757184608941" \
+  // --header="WM_BU_ID: 0" \
+  // --header="WM_MART_ID: 0" \
+  // --header="Accept: */*" \
+  // --body-data='{"query":"{\n  getPartnerByPartnerId(id: [\n           \"100009\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n","variables":{}}' \
+  // http://columbus-read-us-nsf-stg100.wmt/graphql -O -
+  // ----intl
+  // wget --method=POST \
+  // --header="Content-Type: application/json" \
+  // --header="WM_CONSUMER.ID: 4cc09d38-dbf7-4f58-9f82-0f1c98fd2c31" \
+  // --header="WM_SVC.NAME: COLUMBUS-READ" \
+  // --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  // --header="wm_sec.key_version: 1" \
+  // --header="wm_sec.auth_signature: KWVKRF/4piKtHw0LPjG3mW9OSm2Pskjp2eTcUgcn3usTvV2xsQRgnXr1RH9OhWxQXVxOVYqvXdgXEA3bHXHKZg4wnjkfImmTQM7buJ1hZeUNoy1bLyHWWoQueJ25XAllNix4ZSeLbQf0+qI3pMpWjHydUkd16H7eKp0i+RdjrkkymglclbZIPw5fbODw0wWPA0FhEBRnCkqoZhNtk+pX3bUagvaSd4H4XgCPFMr3dk4VRIX37YLk4RmTKYOSxgYKHqQcAU7WXQm55o3rc5KKd4cKMzOT0zKmW/OE+h3DZnw//XqyA337LrQRl2xCHnP/BL1v/AUrTbeyPa1AQ1qM1g==" \
+  // --header="wm_consumer.intimestamp: 1757188252673" \
+  // --header="WM_BU_ID: 1" \
+  // --header="WM_MART_ID: 1" \
+  // --header="Accept: */*" \
+  // --body-data='{"query":"{\n  getPartnerByPartnerId(id: [\n           \"100009\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n","variables":{}}' \
+  // http://columbus-read-intl-stg100.wmt/graphql -O -
+  // https://columbus-read-nsf.stg.us.walmart.com
+  // http://columbus-read-us-nsf-stg100.wmt/graphql -O -
+  // https://columbus-read-nsf.stg.intl.walmart.com
+  // http://columbus-read-intl-nsf-stg100.wmt/graphql -O -
+  // // wget --method=POST \
+  // // --header="Content-Type: application/json" \
+  // // --header="WM_CONSUMER.ID: 675bfb6f-e69c-4970-85f8-de1b4c402217" \
+  // // --header="WM_SVC.NAME: COLUMBUS-READ" \
+  // // --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  // // --header "WM_SVC.VERSION: 1.0.0" \
+  // // --header="wm_sec.auth_signature: N3VgLfX4/oq76zx3bYGx+LStHkW3adAjo37WZPyKDTVcdsXJFINd0YuELrfUfkm6bDQd6BkBflq5GymV0p241Td8apRYhcGHAwFtCaVbNQyIEWOd9WGW5RudmeayP7y7xok7WLNp68ZOFT/UVNo8j0bBX7H3/6u92nu+E4IUaJA2XJE8sXWdsciB/e6KHw8S04wdQENLXMsYyZ1I7E07bTEoeLClP4nPlrBqAHDCkTWWsyLod+1JQwAaci8pkQ2HLI2fV1P3a7VmttaUJg8cUX3FH0oa9o5lH1qAm/KjUuILDkEKqweRhYwEuiMBgtVJo+UsPU8qNd9ZvorOshMcFw==" \
+  // // --header="wm_consumer.intimestamp: 1756992774969" \
+  // // --header="WM_BU_ID: 1" \
+  // // --header="WM_MART_ID: 1" \
+  // // --header="Accept: */*" \
+  // // --body-data='{"query":"{\n  getPartnerByPartnerId(id: [\n           \"100009\"\n  ]) \n  {\n    status \n    payload {\n        partnerPk\n  }\n}\n}\n","variables":{}}' \
+  // // http://columbus-read-intl-nsf-stg100.wmt/graphql -O -
+  // // --header "WM_CONSUMER.ID: 675bfb6f-e69c-4970-85f8-de1b4c402217" \
+  // // --header="WM_SVC.NAME: COLUMBUS-READ" \
+  // // --header="WM_SVC.ENV: intl-stg:1.0.0" \
+  // // --header "WM_SVC.VERSION: 1.0.0" \
