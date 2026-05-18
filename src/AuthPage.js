@@ -67,7 +67,19 @@ export default function AuthPage() {
       setMsg("✅ Success");
 
       if (!isSignUp) {
-        navigate("/onboarding");
+        // navigate("/onboarding");
+        const data = await res.json();
+
+localStorage.setItem(
+  "emailId",
+  data.emailId
+);
+
+localStorage.setItem(
+  "userName",
+  data.userName
+);
+        navigate("/customer-home");
       }
 
     } catch (err) {
