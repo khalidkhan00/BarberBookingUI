@@ -18,8 +18,19 @@ export default function CustomerProfile() {
 
   const [profile, setProfile] =
     useState(null);
+  const [userAverageRating,
+      setUserAverageRating] =
+      useState(0);  
   const [selectedBooking, setSelectedBooking] =
     useState(null);  
+  const [shopRating, setShopRating] =
+    useState("");
+    
+  const [barberRating, setBarberRating] =
+    useState("");
+    
+  const [review, setReview] =
+    useState("");  
 
 // Fetch Otp
   const fetchOtp = async (bookingId) => {
@@ -66,12 +77,87 @@ export default function CustomerProfile() {
         console.log(data);
 
         setProfile(data);
+        fetchUserRating(
+          data.userId
+        );
 
       } catch (error) {
 
         console.log(error);
       }
     };
+
+
+
+    const submitRating = async (
+      booking
+    ) => {
+    
+      try {
+    
+        const response =
+          await fetch(
+    
+            `${API_BASE}/api/ratings`,
+    
+            {
+              method: "POST",
+    
+              headers: {
+                "Content-Type":
+                "application/json"
+              },
+    
+              body: JSON.stringify({
+    
+                bookingId:
+                  booking.bookingId,
+    
+                userId:
+                  booking.userId,
+    
+                customerName:
+                  booking.customerName,
+    
+                shopId:
+                  booking.shopId,
+    
+                shopName:
+                  booking.shopName,
+    
+                barberId: 101,
+    
+                barberName: "Rahul",
+    
+                shopRating:
+                  parseFloat(shopRating),
+    
+                barberRating:
+                  parseFloat(barberRating),
+    
+                review,
+    
+                ratedBy: "USER"
+              })
+            }
+          );
+    
+        if (response.ok) {
+    
+          alert(
+            "Rating Submitted Successfully"
+          );
+    
+          setShopRating("");
+          setBarberRating("");
+          setReview("");
+        }
+    
+      } catch (error) {
+    
+        console.log(error);
+      }
+    };  
 
   // FETCH PAST ORDERS
   const fetchBookings =
@@ -103,6 +189,32 @@ export default function CustomerProfile() {
         console.log(error);
       }
     };
+    const fetchUserRating =
+    async (userId) => {
+    
+      try {
+    
+        const response =
+          await fetch(
+    
+    `${API_BASE}/api/ratings/user-average?userId=${userId}`
+    
+          );
+    
+        const data =
+          await response.json();
+    
+        console.log(data);
+    
+        setUserAverageRating(data);
+    
+      } catch (error) {
+    
+        console.log(error);
+      }
+    };  
+
+
 
   useEffect(() => {
 
@@ -209,9 +321,15 @@ export default function CustomerProfile() {
 
               <p className="font-semibold text-green-600">
 
-                ⭐ 4.72
+  ⭐ {
+    profile?.averageRating
+      ? Number(
+          profile.averageRating
+        ).toFixed(2)
+      : "0.0"
+  }
 
-              </p>
+</p>
 
             </div>
 
@@ -491,6 +609,101 @@ export default function CustomerProfile() {
                 {selectedBooking.totalServiceMinutes || 0} mins
 
               </p>
+              {/* RATING SECTION */}
+
+<div className="mt-10 border-t pt-8">
+
+<h2 className="text-3xl font-bold text-center">
+
+  Rate Your Experience
+
+</h2>
+
+{/* SHOP RATING */}
+
+<input
+
+  type="number"
+
+  min="1"
+
+  max="5"
+
+  step="0.1"
+
+  placeholder="Shop Rating (1-5)"
+
+  value={shopRating}
+
+  onChange={(e) =>
+    setShopRating(
+      e.target.value
+    )
+  }
+
+  className="w-full border p-4 rounded-2xl mt-6"
+/>
+
+{/* BARBER RATING */}
+
+<input
+
+  type="number"
+
+  min="1"
+
+  max="5"
+
+  step="0.1"
+
+  placeholder="Barber Rating (1-5)"
+
+  value={barberRating}
+
+  onChange={(e) =>
+    setBarberRating(
+      e.target.value
+    )
+  }
+
+  className="w-full border p-4 rounded-2xl mt-4"
+/>
+
+{/* REVIEW */}
+
+<textarea
+
+  placeholder="Write Review"
+
+  value={review}
+
+  onChange={(e) =>
+    setReview(
+      e.target.value
+    )
+  }
+
+  className="w-full border p-4 rounded-2xl mt-4"
+/>
+
+{/* BUTTON */}
+
+<button
+
+  onClick={() =>
+    submitRating(
+      selectedBooking
+    )
+  }
+
+  className="w-full bg-purple-600 text-white py-4 rounded-2xl mt-5"
+>
+
+  Submit Rating
+
+</button>
+
+</div>
 
             </div>
           )

@@ -17,9 +17,30 @@ import axios from "axios";
 
 const BASE_URL = "http://localhost:8081";
 
+
 export default function CustomerHome() {
 
   const navigate = useNavigate();
+  const [selectedShop, setSelectedShop] =
+  useState(null);
+
+const [barbers, setBarbers] =
+  useState([]);
+
+const [selectedBarber, setSelectedBarber] =
+  useState(null);
+
+const [slots, setSlots] =
+  useState([]);
+
+// const [bookingDate, setBookingDate] =
+//   useState("");
+
+const [paymentType, setPaymentType] =
+  useState("COD");
+
+const [amount, setAmount] =
+  useState(1);
 
   const profileRef = useRef(null);
 
@@ -46,6 +67,8 @@ export default function CustomerHome() {
   
   const [showSalonModal, setShowSalonModal] =
     useState(false);
+  const [selectedBooking, setSelectedBooking] =
+    useState(null);  
     const  openSalonDetails =
   (salon) => {
 
@@ -55,17 +78,10 @@ export default function CustomerHome() {
 
     setSelectedService("");
 
-    setSelectedSlot("");
+    setSelectedSlot(null);
   };
     
-    const availableSlots = [
-      "10:00 AM",
-      "11:00 AM",
-      "12:00 PM",
-      "02:00 PM",
-      "04:00 PM",
-      "06:00 PM",
-    ];
+
   
     const [selectedDate, setSelectedDate] =
   useState("");
@@ -78,8 +94,8 @@ const [bookingLoading, setBookingLoading] =
   const [selectedService, setSelectedService] =
     useState("");
   
-  const [selectedSlot, setSelectedSlot] =
-    useState(""); 
+    const [selectedSlot, setSelectedSlot] =
+    useState(null); 
 
   // PROFILE
   const [showProfile, setShowProfile] =
@@ -96,6 +112,8 @@ const [bookingLoading, setBookingLoading] =
 
   const [topRatedBarbers, setTopRatedBarbers] =
     useState([]);  
+  const [shopRatings, setShopRatings] =
+    useState({});  
   const [showBookingModal, setShowBookingModal] =
     useState(false);  
     
@@ -192,6 +210,536 @@ const [bookingLoading, setBookingLoading] =
 
       console.error(error);
     }
+};
+
+
+
+const fetchBarbers =
+  async (
+    shopId,
+    service
+  ) => {
+
+    try {
+
+      const response =
+        await fetch(
+
+`${BASE_URL}/api/barbers/service?shopId=${shopId}&specialization=${service}`
+
+        );
+
+      const data =
+        await response.json();
+
+      console.log(data);
+
+      setBarbers(data);
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+
+
+  const fetchSlots =
+  async (
+    barberId,
+    date
+  ) => {
+
+    try {
+
+const response = await fetch(
+
+  `${BASE_URL}/api/barber-slots/available?shopId=${selectedSalon.shopId}&barberId=${selectedBarber.id}&date=${selectedDate}`
+  
+  );
+
+      const data =
+        await response.json();
+
+        console.log(
+          "AVAILABLE SLOTS:",
+          JSON.stringify(data)
+        );
+
+      setSlots(data);
+      if (data.length > 0) {
+
+        setSelectedSlot(
+          data[0].slotTime
+        );
+      }
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+  
+  
+  // const createBooking =
+  // async () => {
+
+  //   try {
+
+  //     const payload = {
+
+  //       userId:
+  //         localStorage.getItem(
+  //           "userId"
+  //         ),
+
+  //       customerName:
+  //         localStorage.getItem(
+  //           "userName"
+  //         ),
+
+  //       customerEmail:
+  //         localStorage.getItem(
+  //           "emailId"
+  //         ),
+
+  //       shopId:
+  //         selectedShop.shopId,
+
+  //       shopName:
+  //         selectedShop.shopName,
+
+  //       barberId:
+  //         selectedBarber.id,
+
+  //       barberName:
+  //         selectedBarber.name,
+
+  //       serviceType:
+  //         selectedService,
+
+  //       selectedSlot,
+
+  //       bookingDate: selectedDate,
+
+  //       amount,
+
+  //       paymentType
+  //     };
+
+  //     console.log(payload);
+
+  //     const response =
+  //       await fetch(
+
+  //         `${BASE_URL}/api/bookings`,
+
+  //         {
+  //           method: "POST",
+
+  //           headers: {
+  //             "Content-Type":
+  //             "application/json"
+  //           },
+
+  //           body:
+  //             JSON.stringify(
+  //               payload
+  //             )
+  //         }
+  //       );
+
+  //     if (response.ok) {
+
+  //       alert(
+  //         "Booking Request Sent"
+  //       );
+
+  //     }
+
+  //   } catch (error) {
+
+  //     console.log(error);
+  //   }
+  // };  
+
+
+  const createBooking =
+async () => {
+
+  try {
+
+    setBookingLoading(true);
+
+    // =========================
+    // BOOKING PAYLOAD
+    // =========================
+
+    const bookingPayload = {
+
+      userId:
+        localStorage.getItem(
+          "userId"
+        ),
+
+      customerName:
+        localStorage.getItem(
+          "userName"
+        ),
+
+      customerEmail:
+        localStorage.getItem(
+          "emailId"
+        ),
+
+      shopId:
+        selectedShop.shopId,
+
+      shopName:
+        selectedShop.shopName,
+
+      barberId:
+        selectedBarber.id,
+
+      barberName:
+        selectedBarber.name,
+
+      serviceType:
+        selectedService,
+
+        selectedSlot:
+        typeof selectedSlot === "object"
+      
+          ? selectedSlot.slotTime
+      
+          : selectedSlot,
+
+      bookingDate:
+        selectedDate,
+
+      amount,
+
+      paymentType
+    };
+
+    console.log(
+      "BOOKING PAYLOAD",
+      bookingPayload
+    );
+
+    // =========================
+    // COD FLOW
+    // =========================
+
+    if (
+      paymentType === "COD"
+    ) {
+
+      const bookingResponse =
+        await fetch(
+
+          `${BASE_URL}/api/bookings`,
+
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body:
+              JSON.stringify(
+                bookingPayload
+              )
+          }
+        );
+
+      if (
+        bookingResponse.ok
+      ) {
+
+        alert(
+          "Booking Created Successfully"
+        );
+
+        setShowSalonModal(
+          false
+        );
+      }
+
+      return;
+    }
+
+    // =========================
+    // ONLINE PAYMENT FLOW
+    // =========================
+
+    // STEP 1
+    // CREATE BOOKING FIRST
+
+    const bookingResponse =
+      await fetch(
+
+        `${BASE_URL}/api/bookings`,
+
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify(
+              bookingPayload
+            )
+        }
+      );
+
+    const bookingData =
+      await bookingResponse.json();
+
+    console.log(
+      "BOOKING CREATED",
+      bookingData
+    );
+
+    // STEP 2
+    // CREATE RAZORPAY ORDER
+
+    const orderResponse =
+      await fetch(
+
+`${BASE_URL}/api/payments/create-order`,
+
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+
+              bookingId:
+                bookingData.bookingId,
+
+              userId:
+                bookingPayload.userId,
+
+              amount
+            })
+        }
+      );
+
+    const orderData =
+      await orderResponse.json();
+
+    console.log(
+      "ORDER DATA",
+      orderData
+    );
+
+    // STEP 3
+    // OPEN RAZORPAY
+    if (!window.Razorpay) {
+
+      alert(
+        "Razorpay SDK failed to load"
+      );
+    
+      return;
+    }
+
+    const options = {
+
+      key:
+        "rzp_test_Ss7kQmi4F6Om5F",
+
+      amount:
+        orderData.amount,
+
+      currency:
+        "INR",
+
+      name:
+        "Baba Booking",
+
+      description:
+        "Salon Booking Payment",
+
+      order_id:
+        orderData.id,
+
+      handler:
+        async function (
+          response
+        ) {
+
+          console.log(
+            "PAYMENT SUCCESS",
+            response
+          );
+
+          // =====================
+          // VERIFY PAYMENT
+          // =====================
+
+          await fetch(
+
+`${BASE_URL}/api/payments/verify`,
+
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type":
+                  "application/json"
+              },
+
+              body:
+                JSON.stringify({
+
+                  razorpayOrderId:
+                    response.razorpay_order_id,
+
+                  razorpayPaymentId:
+                    response.razorpay_payment_id,
+
+                  razorpaySignature:
+                    response.razorpay_signature,
+
+                  bookingId:
+                    bookingData.bookingId
+                })
+            }
+          );
+
+          alert(
+            "Payment Successful"
+          );
+
+          setShowSalonModal(
+            false
+          );
+        },
+
+      prefill: {
+
+        name:
+          localStorage.getItem(
+            "userName"
+          ),
+
+        email:
+          localStorage.getItem(
+            "emailId"
+          ),
+
+        contact:
+          localStorage.getItem(
+            "mobileNumber"
+          )
+      },
+
+      theme: {
+        color:
+          "#9333EA"
+      },
+      config: {
+
+        display: {
+    
+          blocks: {
+    
+            upi: {
+    
+              name:
+                "Pay Using UPI",
+    
+              instruments: [
+    
+                {
+                  method: "upi"
+                }
+              ]
+            },
+    
+            cards: {
+    
+              name:
+                "Pay Using Card",
+    
+              instruments: [
+    
+                {
+                  method: "card"
+                }
+              ]
+            }
+          },
+    
+          sequence: [
+            "block.upi",
+            "block.cards"
+          ],
+    
+          preferences: {
+    
+            show_default_blocks: true
+          }
+        }
+      },
+    
+      
+      
+    };
+
+    const razorpay =
+      new window.Razorpay(
+        options
+      );
+
+    razorpay.open();
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert(
+      "Payment Failed"
+    );
+
+  } finally {
+
+    setBookingLoading(
+      false
+    );
+  }
+};
+
+const fetchLatestBooking = async (
+  bookingId
+) => {
+
+  try {
+
+    const response =
+      await axios.get(
+        `${BASE_URL}/api/bookings/${bookingId}`
+      );
+
+    setSelectedBooking(
+      response.data
+    );
+
+  } catch (error) {
+
+    console.error(error);
+  }
 };
 
   // GET USER LOCATION
@@ -292,6 +840,21 @@ const [bookingLoading, setBookingLoading] =
   }, []);
 
 
+  useEffect(() => {
+
+    const script =
+      document.createElement("script");
+  
+    script.src =
+      "https://checkout.razorpay.com/v1/checkout.js";
+  
+    script.async = true;
+  
+    document.body.appendChild(script);
+  
+  }, []);
+
+
 
   const fetchTopRatedBarbers =
   async (lat, lon) => {
@@ -314,11 +877,44 @@ const [bookingLoading, setBookingLoading] =
       );
 
       setTopRatedBarbers(data);
+      data.forEach((shop) => {
+
+        fetchShopAverageRating(
+          shop.shopId
+        );
+      
+      });
 
     } catch (error) {
 
       console.error(error);
     }
+};
+
+const fetchShopAverageRating =
+async (shopId) => {
+
+  try {
+
+    const response =
+      await fetch(
+
+`${BASE_URL}/api/ratings/shop-average?shopId=${shopId}`
+
+      );
+
+    const data =
+      await response.json();
+
+    setShopRatings(prev => ({
+      ...prev,
+      [shopId]: data
+    }));
+
+  } catch (error) {
+
+    console.log(error);
+  }
 };
 
 
@@ -1128,7 +1724,6 @@ alert(
       </section>
 
       {/* TOP BARBERS */}
-      {/* TOP BARBERS */}
 <section className="mt-8 px-4">
 
 <div className="flex justify-between items-center mb-4">
@@ -1178,8 +1773,14 @@ alert(
           </h3>
 
           <p className="text-gray-500 text-sm">
-            ⭐ {barber.rating} Rating
-          </p>
+
+  ⭐ {
+    Number(
+      barber.rating || 0
+    ).toFixed(1)
+  } Rating
+
+</p>
 
           <p className="text-gray-400 text-xs mt-1">
             {barber.services}
@@ -1304,15 +1905,52 @@ alert(
                     <button
                       key={service}
 
-                      onClick={() =>
+                      onClick={async () => {
+
+                        const cleanService =
+                          service.trim();
+                      
                         setSelectedService(
-                          service
-                        )
-                      }
+                          cleanService
+                        );
+                      
+                        setSelectedShop(
+                          selectedSalon
+                        );
+                      
+                        setSelectedBarber(null);
+                      
+                        setSelectedSlot("");
+                      
+                        setSlots([]);
+                      
+                        try {
+                      
+                          const response =
+                            await fetch(
+                      
+                      `${BASE_URL}/api/barbers/service?shopId=${selectedSalon.shopId}&specialization=${cleanService}`
+                      
+                            );
+                      
+                          const data =
+                            await response.json();
+                      
+                          console.log(
+                            "BARBERS:",
+                            data
+                          );
+                      
+                          setBarbers(data);
+                      
+                        } catch (error) {
+                      
+                          console.log(error);
+                        }
+                      }}
 
                       className={`px-4 py-2 rounded-xl border ${
-                        selectedService ===
-                        service
+                        selectedService === service.trim()
                           ? "bg-purple-500 text-white"
                           : "bg-white"
                       }`}
@@ -1327,6 +1965,84 @@ alert(
 
           </div>
 
+          {
+  barbers.length > 0 && (
+
+    <div className="mt-8">
+
+      <h2 className="text-2xl font-bold">
+
+        Select Barber
+
+      </h2>
+
+      <div className="grid grid-cols-2 gap-4 mt-5">
+
+        {
+          barbers.map(
+            (barber) => (
+
+              <div
+
+                key={barber.id}
+
+                onClick={() => {
+
+                  console.log(
+                    "SELECTED BARBER:",
+                    barber
+                  );
+                
+                  setSelectedBarber(barber);
+                
+                  setSelectedSlot("");
+                
+                  setSlots([]);
+                }}
+
+                className={`p-5 rounded-3xl cursor-pointer border-2
+
+                ${
+                  selectedBarber?.id ===
+                  barber.id
+
+                    ? "border-purple-600 bg-purple-50"
+
+                    : "border-gray-200 bg-white"
+                }`}
+              >
+
+                <h2 className="text-xl font-bold">
+
+                  {barber.name}
+
+                </h2>
+
+                <p className="text-gray-500 mt-2">
+
+                  {barber.specialization}
+
+                </p>
+
+                <p className="mt-3 text-yellow-500 font-semibold">
+
+                  ⭐ {
+                    barber.rating || 0
+                  }
+
+                </p>
+
+              </div>
+            )
+          )
+        }
+
+      </div>
+
+    </div>
+  )
+}
+
           <div className="mt-6">
 
 <h3 className="font-semibold mb-3">
@@ -1336,9 +2052,48 @@ alert(
 <input
   type="date"
   value={selectedDate}
-  onChange={(e) =>
-    setSelectedDate(e.target.value)
-  }
+  onChange={async (e) => {
+
+    const selectedDate =
+      e.target.value;
+  
+    setSelectedDate(
+      selectedDate
+    );
+  
+    if (!selectedBarber?.id) {
+  
+      alert(
+        "Please select barber first"
+      );
+  
+      return;
+    }
+  
+    try {
+  
+      const response =
+        await fetch(
+  
+  `${BASE_URL}/api/barber-slots/available?barberId=${selectedBarber.id}&date=${selectedDate}`
+  
+        );
+  
+      const data =
+        await response.json();
+  
+      console.log(
+        "SLOTS:",
+        data
+      );
+  
+      setSlots(data);
+  
+    } catch (error) {
+  
+      console.log(error);
+    }
+  }}
   className="w-full border rounded-xl p-4"
 />
 
@@ -1352,48 +2107,125 @@ alert(
 
             <div className="grid grid-cols-3 gap-3">
 
-              {
-                availableSlots.map(
-                  (slot) => (
+            {
+  slots.length > 0 ? (
 
-                    <button
-                      key={slot}
+    slots.map((slot, index) => (
 
-                      onClick={() =>
-                        setSelectedSlot(
-                          slot
-                        )
-                      }
+      <button
 
-                      className={`p-3 rounded-xl border text-sm ${
-                        selectedSlot ===
-                        slot
-                          ? "bg-green-500 text-white"
-                          : "bg-white"
-                      }`}
-                    >
-                      {slot}
-                    </button>
+        key={
+          slot.slotId || index
+        }
 
-                  )
-                )
-              }
+        onClick={() =>
+          setSelectedSlot(
+            slot.slotTime || slot
+          )
+        }
+
+        className={`p-3 rounded-xl border text-sm font-semibold transition
+
+        ${
+          selectedSlot ===
+          (slot.slotTime || slot)
+
+            ? "bg-green-500 text-white border-green-500"
+
+            : "bg-white border-gray-300"
+        }`}
+      >
+
+        {
+          slot.slotTime || slot
+        }
+
+      </button>
+    ))
+
+  ) : (
+
+    <div className="col-span-3 text-center text-gray-500 py-5">
+
+      No Slots Available
+
+    </div>
+  )
+}
 
             </div>
 
           </div>
 
+
+          <div className="mt-6">
+
+  <h3 className="font-semibold mb-3">
+    Payment Type
+  </h3>
+
+  <div className="flex gap-3">
+
+    <button
+
+onClick={() => {
+
+  console.log("ONLINE CLICKED");
+
+  setPaymentType("ONLINE");
+}}
+
+      className={`flex-1 p-4 rounded-xl ${
+        paymentType === "ONLINE"
+          ? "bg-green-500 text-white"
+          : "bg-gray-100"
+      }`}
+    >
+
+      Pay Now
+
+    </button>
+
+    <button
+
+onClick={() => {
+
+  console.log("COD CLICKED");
+
+  setPaymentType("COD");
+}}
+
+      className={`flex-1 p-4 rounded-xl ${
+        paymentType === "COD"
+          ? "bg-purple-500 text-white"
+          : "bg-gray-100"
+      }`}
+    >
+
+      Pay After Service
+
+    </button>
+
+  </div>
+
+</div>
+<p className="mt-4 font-bold text-lg">
+
+  Payment Type Selected:
+  {paymentType}
+
+</p>
+
           {/* BOOK BUTTON */}
           <button
             onClick={
-              handleBooking
+              createBooking
             }
 
             disabled={
               !selectedService ||
-              !selectedSlot ||
-              !selectedDate ||
-              bookingLoading
+              !selectedBarber ||
+              !selectedDate
             }
 
             className="w-full mt-8 bg-purple-500 disabled:bg-gray-300 text-white py-4 rounded-2xl font-semibold"
