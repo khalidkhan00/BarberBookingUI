@@ -2073,11 +2073,15 @@ alert(
     try {
   
       const response =
-        await fetch(
-  
-  `${BASE_URL}/api/barber-slots/available?barberId=${selectedBarber.id}&date=${selectedDate}`
-  
-        );
+  await fetch(
+
+`${BASE_URL}/api/bookings/available?shopId=${selectedSalon.shopId}&barberId=${selectedBarber.id}&date=${selectedDate}`
+
+);
+console.log(
+  "FETCH SLOT API:",
+`${BASE_URL}/api/barber-slots/available?shopId=${selectedSalon.shopId}&barberId=${selectedBarber.id}&date=${selectedDate}`
+);
   
       const data =
         await response.json();
